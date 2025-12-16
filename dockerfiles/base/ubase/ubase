@@ -1,0 +1,23 @@
+FROM ubuntu
+
+#inatalacion de las utilidades comunes de ubuntu
+RUN apt-get update && \
+    apt-get install -yq --no-install-recommends \
+    nano \
+    curl \
+    wget \
+    git \
+    openssh-server
+#Se copian los scripr de admin
+RUN mkdir -p /root/admin
+
+WORKDIR /root/admin/base
+# RUN mkdir /var/run/sshd
+EXPOSE 22
+COPY ./dockerfiles/base/admin/ .
+
+#COPY ./common/id_rsa.pub ./common/id_rsa.pub
+
+RUN chmod +x ./start.sh
+
+ENTRYPOINT ["./start.sh"]
